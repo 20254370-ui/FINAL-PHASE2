@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - KathVlogs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="kv-nav">
+    <div class="kv-logo-wrap">
+      <div class="kv-logo-circle">
+        <div class="kv-logo-face">
+          <div class="kv-logo-eyes">
+            <div class="kv-logo-eye"></div>
+            <div class="kv-logo-eye"></div>
+          </div>
+          <div class="kv-logo-mouth">
+            <div class="kv-logo-tongue"></div>
+          </div>
+        </div>
+      </div>
+      <span class="kv-brand">KathVlogs</span>
+    </div>
+    <div class="kv-navlinks">
+      <a class="active" href="home.html">Home</a>
+      <a href="videos.html">Videos</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="kv-hero">
+    <h1>Welcome to KathVlogs!</h1>
+    <p>Lifestyle, travel, food, gaming & everything in between</p>
+    <button class="kv-cta-btn" onclick="location.href='videos.html'">Watch Videos</button>
+    <div class="kv-rainbow-bar"></div>
+  </div>
+
+  <!-- MAIN BODY -->
+  <div class="kv-home-wrap">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="kv-sidebar">
+
+      <!-- STATS -->
+      <div class="kv-side-block">
+        <div class="kv-side-heading">📊 Channel Stats</div>
+        <div class="kv-stat-row kv-stat-views">
+          <span class="kv-stat-icon">👁️</span>
+          <div>
+            <div class="kv-stat-val" id="c-views">0</div>
+            <div class="kv-stat-lbl">Total Views</div>
+          </div>
+        </div>
+        <div class="kv-stat-row kv-stat-videos">
+          <span class="kv-stat-icon">🎬</span>
+          <div>
+            <div class="kv-stat-val">0</div>
+            <div class="kv-stat-lbl">Videos Uploaded</div>
+          </div>
+        </div>
+        <div class="kv-stat-row kv-stat-subs">
+          <span class="kv-stat-icon">❤️</span>
+          <div>
+            <div class="kv-stat-val" id="c-subs">0</div>
+            <div class="kv-stat-lbl">Subscribers</div>
+          </div>
+        </div>
+        <div class="kv-stat-row kv-stat-visitors">
+          <span class="kv-stat-icon">🌍</span>
+          <div>
+            <div class="kv-stat-val" id="c-visitors">0</div>
+            <div class="kv-stat-lbl">Site Visitors</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="kv-side-block kv-side-cats">
+        <div class="kv-side-heading kv-side-heading-white">🎯 Categories</div>
+        <a href="videos.html" class="kv-cat-pill">🍜 Food</a>
+        <a href="videos.html" class="kv-cat-pill">✈️ Travel</a>
+        <a href="videos.html" class="kv-cat-pill">💜 Lifestyle</a>
+        <a href="videos.html" class="kv-cat-pill">🎮 Gaming</a>
+        <a href="videos.html" class="kv-cat-pill">💄 Beauty</a>
+        <a href="videos.html" class="kv-cat-pill">📹 Vlogs</a>
+      </div>
+
+      <!-- MINI ABOUT -->
+      <div class="kv-side-block kv-side-about">
+        <div class="kv-side-about-name">Hey, I'm Kath!</div>
+        <div class="kv-side-about-text">Creator from the Philippines sharing life, food, travel & everything fun.</div>
+        <a href="about.html" class="kv-side-about-btn">Read more →</a>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT: MAIN FEED -->
+    <main class="kv-main-feed">
+
+      <!-- FEATURED -->
+      <div class="kv-feed-row-title">
+        <span>🔥 Latest Upload</span>
+        <a href="videos.html" class="kv-see-all">See all →</a>
+      </div>
+      <div class="kv-featured">
+        <div class="kv-featured-thumb" style="background: linear-gradient(135deg,#FFF3E0,#FFCCBC);">
+          <span class="kv-featured-emoji">🍜</span>
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-new-badge">🆕 NEW</span>
+          <span class="kv-dur-badge">18:42</span>
+        </div>
+        <div class="kv-featured-body">
+          <span class="kv-card-tag" style="background:#FFF8E1;color:#E65100;">Food</span>
+          <div class="kv-featured-title">I tried every ramen shop in the city!</div>
+          <div class="kv-featured-desc">A full taste-test adventure across 12 ramen spots — ranked from worst to absolute best. Which one came out on top? You might be surprised!</div>
+          <div class="kv-featured-meta">
+            <span>👁 26K views</span>
+            <span>🕒 5 days ago</span>
+            <span>💬 84 comments</span>
+          </div>
+          <a href="videos.html" class="kv-watch-btn">▶ Watch Now</a>
+        </div>
+      </div>
+
+      <!-- RECENT GRID -->
+      <div class="kv-feed-row-title" style="margin-top:28px;">
+        <span>📅 Recent Videos</span>
+      </div>
+      <div class="kv-vid-grid">
+
+        <div class="kv-vid">
+          <div class="kv-vid-thumb" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);">
+            <span class="kv-vid-emoji">✈️</span>
+            <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+            <span class="kv-dur-badge">22:15</span>
+          </div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#E3F2FD;color:#1565C0;">Travel</span>
+            <div class="kv-card-title">Weekend trip to Palawan vlog</div>
+            <div class="kv-card-meta">28K views · 5 days ago</div>
+          </div>
+        </div>
+
+        <div class="kv-vid">
+          <div class="kv-vid-thumb" style="background:linear-gradient(135deg,#F3E5F5,#E1BEE7);">
+            <span class="kv-vid-emoji">💜</span>
+            <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+            <span class="kv-dur-badge">12:08</span>
+          </div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#F3E5F5;color:#6A1B9A;">Lifestyle</span>
+            <div class="kv-card-title">My morning routine 2025 edition</div>
+            <div class="kv-card-meta">9K views · 1 week ago</div>
+          </div>
+        </div>
+
+        <div class="kv-vid">
+          <div class="kv-vid-thumb" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+            <span class="kv-vid-emoji">🎮</span>
+            <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+            <span class="kv-dur-badge">35:50</span>
+          </div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#E8F5E9;color:#2E7D32;">Gaming</span>
+            <div class="kv-card-title">Playing scary games with my siblings</div>
+            <div class="kv-card-meta">17K views · 1 week ago</div>
+          </div>
+        </div>
+
+        <div class="kv-vid">
+          <div class="kv-vid-thumb" style="background:linear-gradient(135deg,#FCE4EC,#F8BBD0);">
+            <span class="kv-vid-emoji">💄</span>
+            <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+            <span class="kv-dur-badge">19:33</span>
+          </div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#FCE4EC;color:#AD1457;">Beauty</span>
+            <div class="kv-card-title">Drugstore makeup haul + full glam try-on</div>
+            <div class="kv-card-meta">11K views · 2 weeks ago</div>
+          </div>
+        </div>
+
+        <div class="kv-vid">
+          <div class="kv-vid-thumb" style="background:linear-gradient(135deg,#FFFDE7,#FFF9C4);">
+            <span class="kv-vid-emoji">📹</span>
+            <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+            <span class="kv-dur-badge">08:47</span>
+          </div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#FFFDE7;color:#F57F17;">Vlog</span>
+            <div class="kv-card-title">Day in my life: college student edition</div>
+            <div class="kv-card-meta">7.8K views · 3 weeks ago</div>
+          </div>
+        </div>
+
+        <div class="kv-vid">
+          <div class="kv-vid-thumb" style="background:linear-gradient(135deg,#FFF3E0,#FFE0B2);">
+            <span class="kv-vid-emoji">🍱</span>
+            <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+            <span class="kv-dur-badge">14:21</span>
+          </div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#FFF8E1;color:#E65100;">Food</span>
+            <div class="kv-card-title">Cooking Filipino street food at home</div>
+            <div class="kv-card-meta">5.3K views · 1 month ago</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MORE VIDEOS ROW -->
+      <div class="kv-feed-row-title" style="margin-top:28px;">
+        <span>🎬 You Might Also Like</span>
+        <a href="videos.html" class="kv-see-all">View all →</a>
+      </div>
+      <div class="kv-more-grid">
+
+        <div class="kv-more-card">
+          <div class="kv-more-thumb" style="background:linear-gradient(135deg,#FCE4EC,#F48FB1);">🏠</div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#F3E5F5;color:#6A1B9A;">Lifestyle</span>
+            <div class="kv-card-title">Apartment room tour + decor tips</div>
+            <div class="kv-card-meta">4.1K views · 1 month ago</div>
+          </div>
+        </div>
+
+        <div class="kv-more-card">
+          <div class="kv-more-thumb" style="background:linear-gradient(135deg,#E3F2FD,#90CAF9);">🏔️</div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#E3F2FD;color:#1565C0;">Travel</span>
+            <div class="kv-card-title">Solo travel Baguio City guide 2025</div>
+            <div class="kv-card-meta">18K views · 2 months ago</div>
+          </div>
+        </div>
+
+        <div class="kv-more-card">
+          <div class="kv-more-thumb" style="background:linear-gradient(135deg,#F3E5F5,#CE93D8);">🧴</div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#FCE4EC;color:#AD1457;">Beauty</span>
+            <div class="kv-card-title">Skincare routine for oily skin Filipinas</div>
+            <div class="kv-card-meta">22K views · 2 months ago</div>
+          </div>
+        </div>
+
+        <div class="kv-more-card">
+          <div class="kv-more-thumb" style="background:linear-gradient(135deg,#E8F5E9,#A5D6A7);">⛏️</div>
+          <div class="kv-vid-info">
+            <span class="kv-card-tag" style="background:#E8F5E9;color:#2E7D32;">Gaming</span>
+            <div class="kv-card-title">We played Minecraft for 24 hours straight</div>
+            <div class="kv-card-meta">31K views · 3 months ago</div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="kv-footer">
+    <div class="kv-rainbow-foot"></div>
+    <p>© 2025 KathVlogs · Made with love and rainbows</p>
+  </footer>
+
+</body>
+</html>

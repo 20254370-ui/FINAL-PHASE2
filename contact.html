@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - KathVlogs</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CONTACT PAGE — REDESIGNED
+       ============================================ */
+
+    .kv-contact-hero {
+      background: linear-gradient(135deg, #E8006A 0%, #FF6B35 60%, #FFD700 100%);
+      padding: 52px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .kv-contact-hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .kv-contact-hero-bg span {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .kv-contact-hero-bg span:nth-child(1) { width:180px; height:180px; top:-50px; right:-40px; }
+    .kv-contact-hero-bg span:nth-child(2) { width:100px; height:100px; bottom:10px; left:60px; }
+    .kv-contact-hero-bg span:nth-child(3) { width:60px;  height:60px;  top:30px; left:40%; }
+
+    .kv-contact-hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+
+    .kv-contact-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .kv-contact-hero p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .kv-rainbow-bar { 
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, #e53935, #fb8c00, #fdd835, #43a047, #1e88e5, #8e24aa);
+    }
+
+    /* Main two-col layout */
+    .kv-contact-wrap {
+      max-width: 1000px;
+      margin: 48px auto 60px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* LEFT PANEL */
+    .kv-contact-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .kv-contact-left-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .kv-contact-left-title span { color: #E8006A; }
+
+    .kv-contact-left-sub {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+
+    /* Info cards */
+    .kv-contact-info-card {
+      background: #f9f9f9;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-left: 4px solid #E8006A;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .kv-contact-info-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 16px rgba(232,0,106,0.10);
+    }
+
+    .kv-contact-info-card:nth-child(3) { border-left-color: #FF6B35; }
+    .kv-contact-info-card:nth-child(4) { border-left-color: #8e24aa; }
+    .kv-contact-info-card:nth-child(5) { border-left-color: #43a047; }
+
+    .kv-cic-icon { font-size: 26px; flex-shrink: 0; }
+    .kv-cic-title { font-size: 13px; font-weight: 700; color: #111; }
+    .kv-cic-sub   { font-size: 12px; color: #888; margin-top: 2px; }
+
+    /* Response time badge */
+    .kv-response-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #E8006A, #FF6B35);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* RIGHT PANEL — FORM */
+    .kv-contact-form-wrap {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+
+    .kv-form-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .kv-form-top-emoji { font-size: 32px; }
+
+    .kv-form-top h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .kv-form-top p {
+      font-size: 12px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* Topic pills selector */
+    .kv-topic-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .kv-topic-pill {
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1.5px solid #e0e0e0;
+      background: #f9f9f9;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .kv-topic-pill:hover,
+    .kv-topic-pill.active {
+      background: #E8006A;
+      border-color: #E8006A;
+      color: #fff;
+    }
+
+    /* Form groups */
+    .kv-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .kv-fg {
+      margin-bottom: 16px;
+    }
+
+    .kv-fg label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .kv-fg input,
+    .kv-fg textarea {
+      width: 100%;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      background: #fafafa;
+      color: #111;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .kv-fg input:focus,
+    .kv-fg textarea:focus {
+      border-color: #E8006A;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(232,0,106,0.08);
+    }
+
+    .kv-fg textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* Hidden input for selected topic */
+    #selectedTopic { display: none; }
+
+    .kv-submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #E8006A, #FF6B35);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 32px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kv-submit-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .kv-submit-btn:active { transform: translateY(0); }
+
+    /* Success message */
+    .kv-success-msg {
+      display: none;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .kv-success-msg .kv-success-emoji { font-size: 48px; margin-bottom: 12px; }
+    .kv-success-msg h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: #111; margin-bottom: 6px; }
+    .kv-success-msg p  { font-size: 13px; color: #888; }
+
+    @media (max-width: 768px) {
+      .kv-contact-wrap { grid-template-columns: 1fr; }
+      .kv-contact-hero h1 { font-size: 30px; }
+      .kv-form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="kv-nav">
+    <div class="kv-logo-wrap">
+      <div class="kv-logo-circle">
+        <div class="kv-logo-face">
+          <div class="kv-logo-eyes">
+            <div class="kv-logo-eye"></div>
+            <div class="kv-logo-eye"></div>
+          </div>
+          <div class="kv-logo-mouth">
+            <div class="kv-logo-tongue"></div>
+          </div>
+        </div>
+      </div>
+      <span class="kv-brand">KathVlogs</span>
+    </div>
+    <div class="kv-navlinks">
+      <a href="home.html">Home</a>
+      <a href="videos.html">Videos</a>
+      <a href="about.html">About</a>
+      <a class="active" href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="kv-contact-hero">
+    <div class="kv-contact-hero-bg">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="kv-contact-hero-tag">💌 Slide into my inbox</div>
+    <h1>Let's talk!</h1>
+    <p>Collabs, sponsorships, fan mail — I read everything ✨</p>
+    <div class="kv-rainbow-bar"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="kv-contact-wrap">
+
+    <!-- LEFT -->
+    <div class="kv-contact-left">
+
+      <div>
+        <div class="kv-contact-left-title">I'd love to<br>hear from <span>you!</span></div>
+        <div class="kv-contact-left-sub">Whether you want to work together, send some love, or just say hi — my inbox is always open. Fill out the form and I'll get back to you as soon as I can! 🌸</div>
+      </div>
+
+      <div class="kv-contact-info-card">
+        <div class="kv-cic-icon">🤝</div>
+        <div>
+          <div class="kv-cic-title">Collaborations</div>
+          <div class="kv-cic-sub">Open to brand deals, YouTube collabs & creative projects</div>
+        </div>
+      </div>
+
+      <div class="kv-contact-info-card">
+        <div class="kv-cic-icon">💼</div>
+        <div>
+          <div class="kv-cic-title">Sponsorships</div>
+          <div class="kv-cic-sub">Products I actually use & love — let's make it authentic</div>
+        </div>
+      </div>
+
+      <div class="kv-contact-info-card">
+        <div class="kv-cic-icon">💌</div>
+        <div>
+          <div class="kv-cic-title">Fan Mail</div>
+          <div class="kv-cic-sub">Your kind words genuinely make my day 🥺</div>
+        </div>
+      </div>
+
+      <div class="kv-contact-info-card">
+        <div class="kv-cic-icon">💡</div>
+        <div>
+          <div class="kv-cic-title">Video Suggestions</div>
+          <div class="kv-cic-sub">Have an idea? I just might make it!</div>
+        </div>
+      </div>
+
+      <div class="kv-response-badge">
+        ⚡ Usually responds within 24–48 hours
+      </div>
+
+    </div>
+
+    <!-- RIGHT — FORM -->
+    <div class="kv-contact-form-wrap">
+
+      <div class="kv-form-top">
+        <div class="kv-form-top-emoji">✉️</div>
+        <div>
+          <h2>Send a message</h2>
+          <p>All fields are required ✨</p>
+        </div>
+      </div>
+
+      <!-- Topic selector -->
+      <div style="margin-bottom:8px;">
+        <label style="display:block;font-size:12px;font-weight:700;color:#333;margin-bottom:8px;letter-spacing:0.3px;">What's this about?</label>
+        <div class="kv-topic-pills">
+          <button type="button" class="kv-topic-pill active" onclick="selectTopic(this, 'Collaboration')">🤝 Collab</button>
+          <button type="button" class="kv-topic-pill" onclick="selectTopic(this, 'Sponsorship')">💼 Sponsorship</button>
+          <button type="button" class="kv-topic-pill" onclick="selectTopic(this, 'Fan Mail')">💌 Fan Mail</button>
+          <button type="button" class="kv-topic-pill" onclick="selectTopic(this, 'Video Suggestion')">💡 Suggestion</button>
+          <button type="button" class="kv-topic-pill" onclick="selectTopic(this, 'Other')">✨ Other</button>
+        </div>
+      </div>
+
+      <div id="contactForm">
+        <div class="kv-form-row">
+          <div class="kv-fg">
+            <label>Your name</label>
+            <input type="text" id="fname" placeholder="e.g. Maria Santos" />
+          </div>
+          <div class="kv-fg">
+            <label>Email address</label>
+            <input type="email" id="femail" placeholder="you@email.com" />
+          </div>
+        </div>
+
+        <div class="kv-fg">
+          <label>Subject</label>
+          <input type="text" id="fsubject" placeholder="e.g. Collab Idea for your next vlog!" />
+        </div>
+
+        <div class="kv-fg">
+          <label>Your message</label>
+          <textarea id="fmessage" placeholder="Tell me everything! The more details the better 🌸"></textarea>
+        </div>
+
+        <button class="kv-submit-btn" onclick="submitForm()">
+          Send message ✨
+        </button>
+      </div>
+
+      <div class="kv-success-msg" id="successMsg">
+        <div class="kv-success-emoji">🎉</div>
+        <h3>Message sent!</h3>
+        <p>Thanks for reaching out! I'll get back to you within 24–48 hours. Check your inbox soon! 💌</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="kv-footer">
+    <div class="kv-rainbow-foot"></div>
+    <p>© 2025 KathVlogs · Made with love and rainbows</p>
+  </footer>
+
+  <script>
+    let selectedTopic = 'Collaboration';
+
+    function selectTopic(btn, topic) {
+      document.querySelectorAll('.kv-topic-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedTopic = topic;
+    }
+
+    function submitForm() {
+      const name    = document.getElementById('fname').value.trim();
+      const email   = document.getElementById('femail').value.trim();
+      const subject = document.getElementById('fsubject').value.trim();
+      const message = document.getElementById('fmessage').value.trim();
+
+      if (!name || !email || !subject || !message) {
+        alert('Please fill out all fields before sending! 🌸');
+        return;
+      }
+
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('successMsg').style.display  = 'block';
+    }
+  </script>
+
+</body>
+</html>

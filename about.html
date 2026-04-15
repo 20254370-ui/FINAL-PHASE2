@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - KathVlogs</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       ABOUT PAGE — REDESIGNED
+       ============================================ */
+
+    /* Hero Banner */
+    .kv-about-hero {
+      background: linear-gradient(135deg, #E8006A 0%, #FF6B35 60%, #FFD700 100%);
+      padding: 56px 24px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kv-about-hero-bg-circles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .kv-about-hero-bg-circles span {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .kv-about-hero-bg-circles span:nth-child(1) { width:200px; height:200px; top:-60px; left:-60px; }
+    .kv-about-hero-bg-circles span:nth-child(2) { width:140px; height:140px; top:20px; right:80px; }
+    .kv-about-hero-bg-circles span:nth-child(3) { width:80px;  height:80px;  bottom:20px; left:30%; }
+
+    .kv-about-hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+
+    .kv-about-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .kv-about-hero p {
+      color: rgba(255,255,255,0.88);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    /* Big avatar card floating at bottom of hero */
+    .kv-about-avatar-card {
+      display: inline-block;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      padding: 28px 40px 0;
+      box-shadow: 0 -8px 32px rgba(0,0,0,0.10);
+      position: relative;
+      bottom: -2px;
+    }
+
+    .kv-about-emoji-big {
+      font-size: 90px;
+      line-height: 1;
+    }
+
+    /* Page body */
+    .kv-about-body {
+      background: #fff;
+      padding-bottom: 60px;
+    }
+
+    /* Two-column intro */
+    .kv-about-intro {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .kv-about-intro-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .kv-about-intro-left h2 span {
+      color: #E8006A;
+    }
+
+    .kv-about-intro-left p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .kv-about-intro-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Fun fact cards */
+    .kv-fun-card {
+      background: #f9f9f9;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-left: 4px solid #E8006A;
+      transition: transform 0.2s;
+    }
+
+    .kv-fun-card:hover { transform: translateX(4px); }
+
+    .kv-fun-card:nth-child(2) { border-left-color: #FF6B35; }
+    .kv-fun-card:nth-child(3) { border-left-color: #FFD700; }
+    .kv-fun-card:nth-child(4) { border-left-color: #8e24aa; }
+
+    .kv-fun-icon { font-size: 26px; }
+    .kv-fun-text strong { display: block; font-size: 13px; font-weight: 700; color: #111; }
+    .kv-fun-text span   { font-size: 12px; color: #888; }
+
+    /* Stats strip */
+    .kv-about-stats {
+      max-width: 900px;
+      margin: 36px auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kv-about-stat-card {
+      background: linear-gradient(135deg, #E8006A, #FF6B35);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .kv-about-stat-card:nth-child(2) { background: linear-gradient(135deg, #FF6B35, #FFD700); }
+    .kv-about-stat-card:nth-child(3) { background: linear-gradient(135deg, #8e24aa, #E8006A); }
+    .kv-about-stat-card:nth-child(4) { background: linear-gradient(135deg, #43a047, #1e88e5); }
+
+    .kv-about-stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+    }
+
+    .kv-about-stat-card::before {
+      content: '';
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 70px; height: 70px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 50%;
+    }
+
+    .kv-about-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .kv-about-stat-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      margin-top: 4px;
+    }
+
+    .kv-about-stat-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    /* Content categories I love */
+    .kv-about-content-section {
+      max-width: 900px;
+      margin: 40px auto 0;
+      padding: 0 24px;
+    }
+
+    .kv-about-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 16px;
+    }
+
+    .kv-about-section-title span {
+      color: #E8006A;
+    }
+
+    .kv-content-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kv-content-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f5f5f5;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      cursor: default;
+      transition: all 0.2s;
+    }
+
+    .kv-content-pill:hover {
+      background: #E8006A;
+      border-color: #E8006A;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Timeline */
+    .kv-about-timeline {
+      max-width: 900px;
+      margin: 40px auto 0;
+      padding: 0 24px;
+    }
+
+    .kv-timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .kv-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 6px; bottom: 6px;
+      width: 2px;
+      background: linear-gradient(to bottom, #E8006A, #FFD700);
+      border-radius: 99px;
+    }
+
+    .kv-timeline-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .kv-timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px; top: 6px;
+      width: 12px; height: 12px;
+      background: #E8006A;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #E8006A;
+    }
+
+    .kv-timeline-item:nth-child(2)::before { background: #FF6B35; box-shadow: 0 0 0 2px #FF6B35; }
+    .kv-timeline-item:nth-child(3)::before { background: #8e24aa; box-shadow: 0 0 0 2px #8e24aa; }
+    .kv-timeline-item:nth-child(4)::before { background: #FFD700; box-shadow: 0 0 0 2px #FFD700; }
+
+    .kv-timeline-year {
+      font-size: 11px;
+      font-weight: 700;
+      color: #E8006A;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .kv-timeline-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 2px;
+    }
+
+    .kv-timeline-desc {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* Social buttons */
+    .kv-about-socials-section {
+      max-width: 900px;
+      margin: 40px auto 0;
+      padding: 0 24px;
+      background: linear-gradient(135deg, #E8006A 0%, #8e24aa 100%);
+      border-radius: 20px;
+      padding: 36px 40px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .kv-about-socials-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .kv-about-socials-section p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 22px;
+    }
+
+    .kv-social-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .kv-social-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .kv-social-pill:hover {
+      background: rgba(255,255,255,0.32);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .kv-about-hero h1   { font-size: 32px; }
+      .kv-about-intro     { grid-template-columns: 1fr; }
+      .kv-about-stats     { grid-template-columns: repeat(2, 1fr); }
+      .kv-about-socials-section { padding: 28px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .kv-about-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="kv-nav">
+    <div class="kv-logo-wrap">
+      <div class="kv-logo-circle">
+        <div class="kv-logo-face">
+          <div class="kv-logo-eyes">
+            <div class="kv-logo-eye"></div>
+            <div class="kv-logo-eye"></div>
+          </div>
+          <div class="kv-logo-mouth">
+            <div class="kv-logo-tongue"></div>
+          </div>
+        </div>
+      </div>
+      <span class="kv-brand">KathVlogs</span>
+    </div>
+    <div class="kv-navlinks">
+      <a href="home.html">Home</a>
+      <a href="videos.html">Videos</a>
+      <a class="active" href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="kv-about-hero">
+    <div class="kv-about-hero-bg-circles">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="kv-about-hero-tag">✨ The person behind the camera</div>
+    <h1>Hey, I'm Kath!</h1>
+    <p>Creator · Vlogger · Professional Overthinker · Your new fave corner of the internet</p>
+  </div>
+
+  <!-- BODY -->
+  <div class="kv-about-body">
+
+    <!-- INTRO -->
+    <div class="kv-about-intro">
+      <div class="kv-about-intro-left">
+        <h2>A content creator<br>who keeps it <span>real.</span></h2>
+        <p>Welcome to my little corner of the internet! I'm Kath, a content creator based in the Philippines who loves documenting life — from spontaneous travel trips and food adventures to cozy lifestyle vlogs and late-night gaming sessions.</p>
+        <p>I started KathVlogs because I wanted a place to share genuine, unfiltered moments. No scripts, no filters — just me and a camera. Now I'm here and I'm so glad you are too!</p>
+      </div>
+      <div class="kv-about-intro-right">
+        <div class="kv-fun-card">
+          <div class="kv-fun-icon">📍</div>
+          <div class="kv-fun-text">
+            <strong>Based in the Philippines</strong>
+            <span>Exploring every corner of it 🌴</span>
+          </div>
+        </div>
+        <div class="kv-fun-card">
+          <div class="kv-fun-icon">🍜</div>
+          <div class="kv-fun-text">
+            <strong>Certified foodie</strong>
+            <span>Will travel 2 hours for good ramen</span>
+          </div>
+        </div>
+        <div class="kv-fun-card">
+          <div class="kv-fun-icon">🎮</div>
+          <div class="kv-fun-text">
+            <strong>Gamer at heart</strong>
+            <span>Horror games? Yes. Regrets? Also yes.</span>
+          </div>
+        </div>
+        <div class="kv-fun-card">
+          <div class="kv-fun-icon">☕</div>
+          <div class="kv-fun-text">
+            <strong>Coffee-powered creator</strong>
+            <span>Editing till 3AM is basically a hobby</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="kv-about-stats">
+      <div class="kv-about-stat-card">
+        <div class="kv-about-stat-icon">🎬</div>
+        <div class="kv-about-stat-num">0</div>
+        <div class="kv-about-stat-lbl">Videos</div>
+      </div>
+      <div class="kv-about-stat-card">
+        <div class="kv-about-stat-icon">❤️</div>
+        <div class="kv-about-stat-num">0</div>
+        <div class="kv-about-stat-lbl">Subscribers</div>
+      </div>
+      <div class="kv-about-stat-card">
+        <div class="kv-about-stat-icon">👁</div>
+        <div class="kv-about-stat-num">0</div>
+        <div class="kv-about-stat-lbl">Total Views</div>
+      </div>
+      <div class="kv-about-stat-card">
+        <div class="kv-about-stat-icon">🌍</div>
+        <div class="kv-about-stat-num">0</div>
+        <div class="kv-about-stat-lbl">Countries Reached</div>
+      </div>
+    </div>
+
+    <!-- CONTENT I MAKE -->
+    <div class="kv-about-content-section">
+      <div class="kv-about-section-title">What I <span>create</span> 🎥</div>
+      <div class="kv-content-pills">
+        <div class="kv-content-pill">🍜 Food Adventures</div>
+        <div class="kv-content-pill">✈️ Travel Vlogs</div>
+        <div class="kv-content-pill">💜 Lifestyle Content</div>
+        <div class="kv-content-pill">🎮 Gaming Videos</div>
+        <div class="kv-content-pill">💄 Beauty & Makeup</div>
+        <div class="kv-content-pill">📹 Day-in-my-life Vlogs</div>
+        <div class="kv-content-pill">🏠 Room & Home Tours</div>
+        <div class="kv-content-pill">🌙 Late Night Hangouts</div>
+      </div>
+    </div>
+
+    <!-- MY JOURNEY TIMELINE -->
+    <div class="kv-about-timeline">
+      <div class="kv-about-section-title">My <span>Journey</span> 🗺️</div>
+      <div class="kv-timeline">
+        <div class="kv-timeline-item">
+          <div class="kv-timeline-year">The Beginning</div>
+          <div class="kv-timeline-title">Started filming random moments 📱</div>
+          <div class="kv-timeline-desc">Just me, my phone, and zero idea what I was doing. Shot clips of food, travels, and lazy Sundays.</div>
+        </div>
+        <div class="kv-timeline-item">
+          <div class="kv-timeline-year">Getting Serious</div>
+          <div class="kv-timeline-title">Launched KathVlogs officially 🎬</div>
+          <div class="kv-timeline-desc">Bought a proper camera, learned basic editing, and committed to sharing life as it really is.</div>
+        </div>
+        <div class="kv-timeline-item">
+          <div class="kv-timeline-year">Growing</div>
+          <div class="kv-timeline-title">Found my community 💜</div>
+          <div class="kv-timeline-desc">You showed up! Real people watching real content. That changed everything for me.</div>
+        </div>
+        <div class="kv-timeline-item">
+          <div class="kv-timeline-year">Now</div>
+          <div class="kv-timeline-title">Still here, still filming 🌟</div>
+          <div class="kv-timeline-desc">More adventures, more content, more fun. The best chapters are still being filmed!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOCIALS CTA -->
+    <div style="max-width:900px;margin:40px auto 0;padding:0 24px;">
+      <div class="kv-about-socials-section">
+        <h3>Let's hang out online! 👋</h3>
+        <p>Follow along on social media for behind-the-scenes, sneak peeks & daily vibes</p>
+        <div class="kv-social-btns">
+          <button class="kv-social-pill">▶ YouTube</button>
+          <button class="kv-social-pill">📷 Instagram</button>
+          <button class="kv-social-pill">🎵 TikTok</button>
+          <button class="kv-social-pill">👍 Facebook</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="kv-footer">
+    <div class="kv-rainbow-foot"></div>
+    <p>© 2025 KathVlogs · Made with love and rainbows</p>
+  </footer>
+
+</body>
+</html>

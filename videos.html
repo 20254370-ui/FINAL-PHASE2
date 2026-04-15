@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos - KathVlogs</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================================
+       VIDEOS PAGE SPECIFIC STYLES
+       ============================================ */
+    .kv-videos-hero {
+      background: linear-gradient(135deg, #E8006A 0%, #FF6B35 60%, #FFD700 100%);
+      padding: 36px 24px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    .kv-videos-hero h1 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .kv-videos-hero p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* Filter Bar */
+    .kv-filter-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 14px 24px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      position: sticky;
+      top: 60px;
+      z-index: 100;
+    }
+
+    .kv-filter-label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #888888;
+      margin-right: 4px;
+    }
+
+    .kv-filter-btn {
+      padding: 5px 14px;
+      border-radius: 99px;
+      border: 1.5px solid #e0e0e0;
+      background: #f9f9f9;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555555;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .kv-filter-btn:hover,
+    .kv-filter-btn.active {
+      background: #E8006A;
+      border-color: #E8006A;
+      color: #ffffff;
+    }
+
+    /* Videos Page Layout */
+    .kv-videos-wrap {
+      max-width: 1200px;
+      margin: 32px auto 48px;
+      padding: 0 24px;
+    }
+
+    /* Section Title */
+    .kv-section-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #111111;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kv-section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, #E8006A33, transparent);
+      border-radius: 99px;
+    }
+
+    /* Big Video Grid */
+    .kv-all-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .kv-all-card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .kv-all-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+    }
+
+    .kv-all-thumb {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      position: relative;
+    }
+
+    .kv-all-card .kv-vid-info {
+      padding: 10px 12px 14px;
+    }
+
+    /* Pinned / Featured Row */
+    .kv-pinned {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .kv-pinned-main {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .kv-pinned-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .kv-pinned-thumb-big {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      position: relative;
+    }
+
+    .kv-pinned-main .kv-vid-info {
+      padding: 12px 14px 16px;
+    }
+
+    .kv-pinned-main .kv-card-title {
+      font-size: 15px;
+    }
+
+    /* No results */
+    .kv-no-results {
+      text-align: center;
+      padding: 60px 24px;
+      color: #aaaaaa;
+      font-size: 14px;
+      display: none;
+    }
+
+    .kv-no-results span {
+      font-size: 40px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .kv-all-grid { grid-template-columns: repeat(3, 1fr); }
+      .kv-pinned   { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .kv-all-grid { grid-template-columns: repeat(2, 1fr); }
+      .kv-pinned   { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .kv-all-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="kv-nav">
+    <div class="kv-logo-wrap">
+      <div class="kv-logo-circle">
+        <div class="kv-logo-face">
+          <div class="kv-logo-eyes">
+            <div class="kv-logo-eye"></div>
+            <div class="kv-logo-eye"></div>
+          </div>
+          <div class="kv-logo-mouth">
+            <div class="kv-logo-tongue"></div>
+          </div>
+        </div>
+      </div>
+      <span class="kv-brand">KathVlogs</span>
+    </div>
+    <div class="kv-navlinks">
+      <a href="home.html">Home</a>
+      <a class="active" href="videos.html">Videos</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="kv-videos-hero">
+    <h1>🎬 All Videos</h1>
+    <p>Browse all my vlogs, food adventures, travel diaries & more!</p>
+    <div class="kv-rainbow-bar"></div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="kv-filter-bar">
+    <span class="kv-filter-label">Filter:</span>
+    <button class="kv-filter-btn active" onclick="filterVideos('all', this)">🎯 All</button>
+    <button class="kv-filter-btn" onclick="filterVideos('food', this)">🍜 Food</button>
+    <button class="kv-filter-btn" onclick="filterVideos('lifestyle', this)">💜 Lifestyle</button>
+    <button class="kv-filter-btn" onclick="filterVideos('gaming', this)">🎮 Gaming</button>
+    <button class="kv-filter-btn" onclick="filterVideos('beauty', this)">💄 Beauty</button>
+    <button class="kv-filter-btn" onclick="filterVideos('vlog', this)">📹 Vlogs</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="kv-videos-wrap">
+
+    <!-- FEATURED / PINNED -->
+    <div class="kv-section-title">🔥 Featured Videos</div>
+    <div class="kv-pinned" id="pinned-section">
+
+      <div class="kv-pinned-main" data-cat="food">
+        <div class="kv-pinned-thumb-big" style="background:linear-gradient(135deg,#FFF3E0,#FFCCBC);">
+          🍜
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-new-badge">🆕 NEW</span>
+          <span class="kv-dur-badge">18:42</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#FFF8E1;color:#E65100;">Food</span>
+          <div class="kv-card-title">I tried every ramen shop in the city!</div>
+          <div class="kv-card-meta">26K views · 5 days ago</div>
+        </div>
+      </div>
+
+      <div class="kv-pinned-main" data-cat="travel">
+        <div class="kv-pinned-thumb-big" style="background:linear-gradient(135deg,#E3F2FD,#90CAF9);">
+          🏔️
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">31:05</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#E3F2FD;color:#1565C0;">Travel</span>
+          <div class="kv-card-title">Solo travel Baguio City guide 2025</div>
+          <div class="kv-card-meta">18K views · 2 months ago</div>
+        </div>
+      </div>
+
+      <div class="kv-pinned-main" data-cat="gaming">
+        <div class="kv-pinned-thumb-big" style="background:linear-gradient(135deg,#E8F5E9,#A5D6A7);">
+          ⛏️
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">1:02:18</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#E8F5E9;color:#2E7D32;">Gaming</span>
+          <div class="kv-card-title">We played Minecraft for 24 hours straight</div>
+          <div class="kv-card-meta">31K views · 3 months ago</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ALL VIDEOS -->
+    <div class="kv-section-title">📺 All Videos</div>
+    <div class="kv-all-grid" id="video-grid">
+
+      <div class="kv-all-card" data-cat="travel">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);">
+          ✈️
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">22:15</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#E3F2FD;color:#1565C0;">Travel</span>
+          <div class="kv-card-title">Weekend trip to Palawan vlog</div>
+          <div class="kv-card-meta">28K views · 5 days ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="lifestyle">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#F3E5F5,#E1BEE7);">
+          💜
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">12:08</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#F3E5F5;color:#6A1B9A;">Lifestyle</span>
+          <div class="kv-card-title">My morning routine 2025 edition</div>
+          <div class="kv-card-meta">9K views · 1 week ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="gaming">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+          🎮
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">35:50</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#E8F5E9;color:#2E7D32;">Gaming</span>
+          <div class="kv-card-title">Playing scary games with my siblings</div>
+          <div class="kv-card-meta">17K views · 1 week ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="beauty">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#FCE4EC,#F8BBD0);">
+          💄
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">19:33</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#FCE4EC;color:#AD1457;">Beauty</span>
+          <div class="kv-card-title">Drugstore makeup haul + full glam try-on</div>
+          <div class="kv-card-meta">11K views · 2 weeks ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="vlog">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#FFFDE7,#FFF9C4);">
+          📹
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">08:47</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#FFFDE7;color:#F57F17;">Vlog</span>
+          <div class="kv-card-title">Day in my life: college student edition</div>
+          <div class="kv-card-meta">7.8K views · 3 weeks ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="food">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#FFF3E0,#FFE0B2);">
+          🍱
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">14:21</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#FFF8E1;color:#E65100;">Food</span>
+          <div class="kv-card-title">Cooking Filipino street food at home</div>
+          <div class="kv-card-meta">5.3K views · 1 month ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="lifestyle">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#FCE4EC,#F48FB1);">
+          🏠
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">16:04</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#F3E5F5;color:#6A1B9A;">Lifestyle</span>
+          <div class="kv-card-title">Apartment room tour + decor tips</div>
+          <div class="kv-card-meta">4.1K views · 1 month ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="beauty">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#F3E5F5,#CE93D8);">
+          🧴
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">11:55</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#FCE4EC;color:#AD1457;">Beauty</span>
+          <div class="kv-card-title">Skincare routine for oily skin Filipinas</div>
+          <div class="kv-card-meta">22K views · 2 months ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="food">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#FFF3E0,#FFCCBC);">
+          🍦
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">09:30</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#FFF8E1;color:#E65100;">Food</span>
+          <div class="kv-card-title">Best dessert spots in Manila ranked!</div>
+          <div class="kv-card-meta">13K views · 2 months ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="vlog">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+          🌅
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">20:11</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#FFFDE7;color:#F57F17;">Vlog</span>
+          <div class="kv-card-title">A very chill weekend vlog ☀️</div>
+          <div class="kv-card-meta">6.2K views · 3 months ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="travel">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);">
+          🌊
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">25:40</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#E3F2FD;color:#1565C0;">Travel</span>
+          <div class="kv-card-title">Hidden beaches in Cebu you must visit</div>
+          <div class="kv-card-meta">9.4K views · 3 months ago</div>
+        </div>
+      </div>
+
+      <div class="kv-all-card" data-cat="gaming">
+        <div class="kv-all-thumb" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+          🃏
+          <div class="kv-play-btn"><div class="kv-play-tri"></div></div>
+          <span class="kv-dur-badge">44:22</span>
+        </div>
+        <div class="kv-vid-info">
+          <span class="kv-card-tag" style="background:#E8F5E9;color:#2E7D32;">Gaming</span>
+          <div class="kv-card-title">Playing card games until 3AM with friends</div>
+          <div class="kv-card-meta">8.7K views · 4 months ago</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- No Results Message -->
+    <div class="kv-no-results" id="no-results">
+      <span>🔍</span>
+      No videos found in this category yet. Check back soon!
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="kv-footer">
+    <div class="kv-rainbow-foot"></div>
+    <p>© 2025 KathVlogs · Made with love and rainbows</p>
+  </footer>
+
+  <script>
+    function filterVideos(cat, btn) {
+      // Update active button
+      document.querySelectorAll('.kv-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const allCards = document.querySelectorAll('#video-grid .kv-all-card');
+      const pinnedCards = document.querySelectorAll('#pinned-section .kv-pinned-main');
+      let visibleCount = 0;
+
+      allCards.forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      pinnedCards.forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('no-results').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>
